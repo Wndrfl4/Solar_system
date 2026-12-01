@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AR Solar System — интерактивная Солнечная система</title>
+<link rel="stylesheet" href="css/style.css">
+<script>addEventListener('error',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#7f1d1d;color:#fff;padding:10px;border-radius:8px;font:14px system-ui';d.textContent='Ошибка: '+e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')';document.documentElement.appendChild(d)});
+if(location.protocol==='file:')document.write('<script src="js/inline.js"><\/script>');</script>
+<script src="vendor/model-viewer-umd.min.js"></script>
+</head>
+<body data-level="solar">
+<button id="uiBtn" class="btn ui-toggle" aria-pressed="false">Скрыть интерфейс</button>
+<canvas id="scene" aria-label="3D-модель Солнечной системы"></canvas>
+
+<header class="top">
+  <h1>Солнечная система</h1>
+  <p id="hint">Перетащи, чтобы вращать · колесо или щипок — масштаб · нажми на планету</p>
+  <nav id="levels" class="levels" aria-label="Уровень масштаба">
+    <button class="chip" data-level="solar" aria-pressed="true">Солнечная система</button>
+    <button class="chip" data-level="trappist" aria-pressed="false">TRAPPIST-1</button>
+    <button class="chip" data-level="stars" aria-pressed="false">Соседние звёзды</button>
+    <button class="chip" data-level="galaxy" aria-pressed="false">Млечный Путь</button>
+    <button class="chip" data-level="local" aria-pressed="false">Местная группа</button>
+  </nav>
+</header>
+
+<aside id="info" class="card" hidden></aside>
+
+<nav id="chips" class="chips" aria-label="Выбор планеты"></nav>
+
+<footer class="bar">
+  <button id="play" class="btn">Пауза</button>
+  <label class="speed">Скорость <input id="speed" type="range" min="0" max="5" step="0.1" value="1"></label>
+  <button id="cmpBtn" class="btn">Сравнить</button>
+  <button id="wBtn" class="btn">Мой вес</button>
+  <button id="quizBtn" class="btn">Викторина</button>
+  <button id="arBtn" class="btn accent">Открыть в AR</button>
+</footer>
+
+<dialog id="arDlg">
+  <model-viewer id="mv" alt="Модель Солнечной системы"
+    ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+    camera-controls auto-rotate shadow-intensity="0" exposure="1.2" camera-orbit="30deg 65deg auto">
+    <button slot="ar-button" class="btn accent ar-slot">Поставить в комнате</button>
+  </model-viewer>
+  <p id="arNote">Загружаю модель…</p>
+  <button class="btn close" data-close>Закрыть</button>
+</dialog>
+
+<dialog id="wDlg">
+  <div id="wt"><h3>Твой вес на других планетах</h3>
+    <label class="speed">Вес на Земле, кг <input id="kg" type="number" min="1" max="300" value="60"></label>
+    <div id="wRows"></div>
+    <p class="why">Показано, сколько показали бы весы: масса не меняется, меняется сила тяжести.</p></div>
+  <button class="btn close" data-close>Закрыть</button>
+</dialog>
+
+<dialog id="cmpDlg">
+  <div id="cmp"></div>
+  <button class="btn close" data-close>Закрыть</button>
+</dialog>
+
+<dialog id="quizDlg">
+  <div id="quiz"></div>
+  <button class="btn close" data-close>Закрыть</button>
+</dialog>
+
+<script src="js/bundle.js"></script>
+</body>
+</html>
