@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AR Solar System — интерактивная Солнечная система</title>
 <link rel="stylesheet" href="css/style.css">
 <script>addEventListener('error',function(e){var d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99;background:#7f1d1d;color:#fff;padding:10px;border-radius:8px;font:14px system-ui';d.textContent='Ошибка: '+e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')';document.documentElement.appendChild(d)});
@@ -10,7 +10,7 @@ if(location.protocol==='file:')document.write('<script src="js/inline.js"><\/scr
 <script src="vendor/model-viewer-umd.min.js"></script>
 </head>
 <body data-level="solar">
-<button id="uiBtn" class="btn ui-toggle" aria-pressed="false">Скрыть интерфейс</button>
+<button id="uiBtn" class="btn ui-toggle" aria-pressed="false">Скрыть всё</button>
 <canvas id="scene" aria-label="3D-модель Солнечной системы"></canvas>
 
 <header class="top">
@@ -27,6 +27,7 @@ if(location.protocol==='file:')document.write('<script src="js/inline.js"><\/scr
 
 <aside id="info" class="card" hidden></aside>
 
+<div id="dock" class="dock">
 <nav id="chips" class="chips" aria-label="Выбор планеты"></nav>
 
 <footer class="bar">
@@ -37,6 +38,7 @@ if(location.protocol==='file:')document.write('<script src="js/inline.js"><\/scr
   <button id="quizBtn" class="btn">Викторина</button>
   <button id="arBtn" class="btn accent">Открыть в AR</button>
 </footer>
+</div>
 
 <dialog id="arDlg">
   <model-viewer id="mv" alt="Модель Солнечной системы"

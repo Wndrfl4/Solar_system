@@ -97,7 +97,7 @@ function select(id){
     <dt>Диаметр</dt><dd>${p.diam}</dd><dt>От Солнца</dt><dd>${p.dist}</dd><dt>Год</dt><dd>${p.year}</dd>
     <dt>Сутки</dt><dd>${p.day}</dd><dt>Спутники</dt><dd>${p.moons}</dd></dl><p>${p.fact}</p>`;
   info.hidden = false; cam.tDist = clampD(p.r*6 + 8);
-  chips.querySelector(`[data-id=${id}]`).scrollIntoView({inline:'center', block:'nearest'});
+  centerChip(id);
 }
 
 // ---------- управление временем ----------
@@ -226,7 +226,7 @@ function selectItem(id){
   chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.id === selected));
   if (!it){ info.hidden = true; cam.tDist = HOME[level]; cam.tTarget.set(0,0,0); return; }
   info.innerHTML = `<h2>${it.name}</h2><p class="kind">${it.kind}</p><dl>${it.rows.map(([a,b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>${it.text}</p>`;
-  info.hidden = false; cam.tDist = clampD(it.zoom); chips.querySelector(`[data-id="${id}"]`)?.scrollIntoView({inline:'center', block:'nearest'});
+  info.hidden = false; cam.tDist = clampD(it.zoom); centerChip(id);
 }
 const HOME = {solar:72, stars:24, galaxy:100, trappist:48, local:45};
 const HINTS = {solar:'Перетащи, чтобы вращать · колесо или щипок — масштаб · нажми на планету',
@@ -297,4 +297,9 @@ const WB = [...PLANETS.filter(p => p.id !== 'sun'), {name:'Луна', g:1.62, co
 function renderW(){ const m = Math.max(parseFloat(kg.value) || 0, 0), mx = Math.max(...WB.map(p => p.g));
   wRows.innerHTML = WB.map(p => `<div class="wr"><span>${p.name}</span><span class="wb"><i style="width:${p.g/mx*100}%;background:${p.color}"></i></span><b>${f2(m*p.g/9.81, 1)} кг</b></div>`).join(''); }
 kg.oninput = renderW; $('#wBtn').onclick = () => { renderW(); wDlg.showModal(); };
-$('#uiBtn').onclick = e => { const off = document.body.classList.toggle('ui-off'); e.currentTarget.textContent = off ? 'Показать интерфейс' : 'Скрыть интерфейс'; e.currentTarget.setAttribute('aria-pressed', off); };
+$('#uiBtn').onclick = e => { const off = document.body.classList.toggle('ui-off'); e.currentTarget.textContent = off ? 'Показать' : 'Скрыть всё'; e.currentTarget.setAttribute('aria-pressed', off); };
+
+// ---------- раскладка нижней панели ----------
+function centerChip(id){ const el = chips.querySelector(`[data-id="${id}"]`); if (el) chips.scrollTo({left:el.offsetLeft - (chips.clientWidth - el.offsetWidth)/2, behavior:'smooth'}); }
+{ const dock = $('#dock'), setDock = () => document.documentElement.style.setProperty('--dock', dock.offsetHeight + 'px');
+  setDock(); if (window.ResizeObserver) new ResizeObserver(setDock).observe(dock); }
